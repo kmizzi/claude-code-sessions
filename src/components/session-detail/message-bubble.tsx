@@ -2,6 +2,7 @@
 
 import { cn } from "@/lib/utils";
 import { ToolUseBlock, ToolResultBlock } from "./tool-block";
+import { MarkdownText } from "./markdown-text";
 import type { JsonlLine, ViewFilters } from "@/lib/types";
 import { classifyAuthor, isAuthorTextVisible, type AuthorKind } from "@/lib/message-author";
 import {
@@ -14,6 +15,13 @@ import {
   ScrollText,
   type LucideIcon,
 } from "lucide-react";
+
+/** Author kinds whose text is markdown-formatted by Claude. */
+const MARKDOWN_AUTHORS: ReadonlySet<AuthorKind> = new Set<AuthorKind>([
+  "assistant-final",
+  "assistant-intermediate",
+  "compact-summary",
+]);
 
 function iconForAuthor(kind: AuthorKind): LucideIcon {
   switch (kind) {
@@ -163,6 +171,8 @@ export function MessageBubble({ line, filters, highlight }: Props) {
         })
       : "";
 
+  const useMarkdown = filters.renderMarkdown && MARKDOWN_AUTHORS.has(author.kind);
+
   const Icon = iconForAuthor(author.kind);
   const roleLabel = author.detail ? `${author.label} · ${author.detail}` : author.label;
 
@@ -219,17 +229,30 @@ export function MessageBubble({ line, filters, highlight }: Props) {
               if (block.type === "text" && block.text) {
                 const text = block.text;
                 let body: React.ReactNode = text;
+                let blockCount = 0;
+                let localCurrent: number | null = null;
                 if (q) {
-                  const blockCount = countOccurrences(text, q);
-                  const localCurrent =
+                  blockCount = countOccurrences(text, q);
+                  localCurrent =
                     target != null &&
                     target >= runningOcc &&
                     target < runningOcc + blockCount
                       ? target - runningOcc
                       : null;
-                  body = renderHighlightedText(text, q, localCurrent);
                   runningOcc += blockCount;
                 }
+                if (useMarkdown) {
+                  return (
+                    <MarkdownText
+                      key={i}
+                      text={text}
+                      query={q}
+                      current={localCurrent}
+                      expectedCount={blockCount}
+                    />
+                  );
+                }
+                if (q) body = renderHighlightedText(text, q, localCurrent);
                 return (
                   <div
                     key={i}
