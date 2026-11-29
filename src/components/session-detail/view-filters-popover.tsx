@@ -72,7 +72,14 @@ const GROUPS: Array<{ title: string; options: Option[] }> = [
   },
   {
     title: "Display",
-    options: [{ key: "showTimestamps", label: "Timestamps" }],
+    options: [
+      { key: "showTimestamps", label: "Timestamps" },
+      {
+        key: "renderMarkdown",
+        label: "Render markdown",
+        hint: "Format assistant replies (headings, lists, code, tables)",
+      },
+    ],
   },
 ];
 
