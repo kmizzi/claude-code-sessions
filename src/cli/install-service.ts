@@ -7,7 +7,7 @@ import {
   LAUNCHD_LABEL,
   LAUNCHD_PLIST_PATH,
   ensureAppDirs,
-} from "@/lib/paths";
+} from "../lib/paths";
 
 interface InstallOptions {
   port: number;

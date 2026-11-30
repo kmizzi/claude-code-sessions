@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { spawnSync } from "node:child_process";
-import { LAUNCHD_LABEL, LAUNCHD_PLIST_PATH } from "@/lib/paths";
+import { LAUNCHD_LABEL, LAUNCHD_PLIST_PATH } from "../lib/paths";
 
 export async function statusCommand(): Promise<void> {
   console.log("claude-code-sessions status\n");

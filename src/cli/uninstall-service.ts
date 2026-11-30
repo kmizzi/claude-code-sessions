@@ -1,6 +1,6 @@
 import { existsSync, unlinkSync } from "node:fs";
 import { spawnSync } from "node:child_process";
-import { LAUNCHD_PLIST_PATH } from "@/lib/paths";
+import { LAUNCHD_PLIST_PATH } from "../lib/paths";
 
 export async function uninstallServiceCommand(): Promise<void> {
   const uid = process.getuid ? process.getuid() : 501;
