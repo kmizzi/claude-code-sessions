@@ -12,7 +12,8 @@ let _vecLoaded = false;
 // requires re-indexing every JSONL file. The startup migration below clears
 // `index_state` on mismatch so the backfill walks every file again.
 //   v1 → v2: added messages_fts (full-message keyword index).
-const SCHEMA_VERSION = "2";
+//   v2 → v3: ai titles
+const SCHEMA_VERSION = "3";
 const VEC_DIM = 384;
 
 function schemaPath(): string {
