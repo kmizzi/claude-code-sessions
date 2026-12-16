@@ -202,6 +202,8 @@ export interface ViewFilters {
   expandTools: boolean;
   // Display.
   showTimestamps: boolean;
+  /** Render assistant text (and compaction summaries) as markdown instead of raw text. */
+  renderMarkdown: boolean;
 }
 
 export const DEFAULT_VIEW_FILTERS: ViewFilters = {
@@ -218,6 +220,7 @@ export const DEFAULT_VIEW_FILTERS: ViewFilters = {
   showToolResults: true,
   expandTools: false,
   showTimestamps: true,
+  renderMarkdown: true,
 };
 
 // ---------- Analytics ----------
