@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { AlertTriangle, Check, Copy, ExternalLink, Radio } from "lucide-react";
 import type { SessionRow } from "@/lib/types";
 import { relativeTime } from "@/lib/time";
+import { useNow } from "@/lib/use-now";
 import { iTerm2RestoreScript } from "@/lib/restore-commands";
 
 interface ClusterDto {
@@ -148,6 +149,7 @@ function ClusterSection({
   copied: string | null;
   onCopy: (text: string, key: string) => void;
 }) {
+  const now = useNow();
   const scriptKey = `cluster-${cluster.closedAt}`;
   const restoreScript = iTerm2RestoreScript(
     cluster.sessions
@@ -160,7 +162,7 @@ function ClusterSection({
         <div className="flex items-center gap-2">
           <AlertTriangle className="h-4 w-4 text-amber-500" />
           <h2 className="text-sm font-semibold">
-            Closed together {relativeTime(cluster.closedAt)}
+            Closed together {relativeTime(cluster.closedAt, now)}
           </h2>
           <span className="text-[11px] text-muted-foreground">
             {cluster.sessions.length} sessions · likely iTerm window or app close
@@ -183,6 +185,7 @@ function ClusterSection({
 }
 
 function SessionList({ sessions, copied, onCopy }: SectionProps) {
+  const now = useNow();
   return (
     <div className="space-y-1.5">
       {sessions.map((s) => (
@@ -194,7 +197,7 @@ function SessionList({ sessions, copied, onCopy }: SectionProps) {
             <div className="flex items-center gap-2">
               <span className="truncate font-medium">{s.projectName}</span>
               <span className="text-[10px] text-muted-foreground">
-                {relativeTime(s.lastTs)}
+                {relativeTime(s.lastTs, now)}
               </span>
             </div>
             {s.gist && (

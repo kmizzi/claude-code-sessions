@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { cn, formatNumber } from "@/lib/utils";
 import { relativeTime } from "@/lib/time";
+import { useNow } from "@/lib/use-now";
 import type { ProjectRow } from "@/lib/types";
 import { Folder, Settings, LayoutGrid, MessageSquareText, Sun, Moon, BarChart3, LifeBuoy } from "lucide-react";
 import { useTheme } from "next-themes";
@@ -19,6 +20,7 @@ interface Props {
 }
 
 export function Sidebar({ projects, activeProjectId, onSelectProject, pathname }: Props) {
+  const now = useNow();
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
@@ -113,7 +115,7 @@ export function Sidebar({ projects, activeProjectId, onSelectProject, pathname }
                 <div className="min-w-0">
                   <div className="truncate font-medium">{p.displayName}</div>
                   <div className="truncate text-[11px] text-muted-foreground">
-                    {relativeTime(p.lastActiveAt)}
+                    {relativeTime(p.lastActiveAt, now)}
                   </div>
                 </div>
                 <Badge variant="muted" className="shrink-0 font-mono">

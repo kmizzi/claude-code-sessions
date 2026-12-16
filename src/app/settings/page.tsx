@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import type { IndexStatus, ProjectRow } from "@/lib/types";
 import { relativeTime } from "@/lib/time";
+import { useNow } from "@/lib/use-now";
 import { formatNumber } from "@/lib/utils";
 import {
   Database,
@@ -23,6 +24,7 @@ import {
 import { toast } from "sonner";
 
 export default function SettingsPage() {
+  const now = useNow();
   const pathname = usePathname();
   const [projects, setProjects] = useState<ProjectRow[]>([]);
   const [indexStatus, setIndexStatus] = useState<IndexStatus | null>(null);
@@ -158,7 +160,7 @@ export default function SettingsPage() {
                 label="Last backfill"
                 value={
                   indexStatus?.lastBackfillAt
-                    ? relativeTime(indexStatus.lastBackfillAt)
+                    ? relativeTime(indexStatus.lastBackfillAt, now)
                     : "never"
                 }
               />

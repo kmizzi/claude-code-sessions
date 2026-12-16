@@ -8,25 +8,26 @@ export function relativeTime(ms: number | null | undefined, now = Date.now()): s
   const diff = now - ms;
   const abs = Math.abs(diff);
   const future = diff < 0;
-  const units: [number, string, string][] = [
-    [60_000, "sec", "s"],
-    [60 * 60_000, "min", "m"],
-    [24 * 60 * 60_000, "hr", "h"],
-    [7 * 24 * 60 * 60_000, "day", "d"],
-    [30 * 24 * 60 * 60_000, "wk", "w"],
-    [365 * 24 * 60 * 60_000, "mo", "mo"],
+  if (abs < 60_000) return future ? "in a moment" : "just now";
+  const MIN = 60_000;
+  const HR = 60 * MIN;
+  const DAY = 24 * HR;
+  // [unit size, suffix, use this unit while abs < limit]
+  const units: [number, string, number][] = [
+    [MIN, "m", HR],
+    [HR, "h", DAY],
+    [DAY, "d", 7 * DAY],
+    [7 * DAY, "w", 30 * DAY],
+    [30 * DAY, "mo", 365 * DAY],
+    [365 * DAY, "y", Infinity],
   ];
-  if (abs < units[0][0]) return future ? "in a moment" : "just now";
-  for (let i = 0; i < units.length - 1; i++) {
-    const [, , short] = units[i];
-    const next = units[i + 1][0];
-    if (abs < next) {
-      const v = Math.floor(abs / units[i][0]);
-      return future ? `in ${v}${short}` : `${v}${short} ago`;
+  for (const [size, suffix, limit] of units) {
+    if (abs < limit) {
+      const v = Math.floor(abs / size);
+      return future ? `in ${v}${suffix}` : `${v}${suffix} ago`;
     }
   }
-  const years = Math.floor(abs / (365 * 24 * 60 * 60_000));
-  return future ? `in ${years}y` : `${years}y ago`;
+  return "—";
 }
 
 export function formatDate(ms: number | null | undefined): string {
