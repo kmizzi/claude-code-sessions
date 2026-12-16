@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { cn, formatNumber, truncate } from "@/lib/utils";
 import { relativeTime } from "@/lib/time";
+import { useNow } from "@/lib/use-now";
 import type { SessionRow } from "@/lib/types";
 import { GitBranch, Folder, Layers } from "lucide-react";
 
@@ -38,6 +39,7 @@ function contextBar(pct: number | null): string {
 }
 
 export function SessionListRow({ session: s, active, focused }: Props) {
+  const now = useNow();
   const gist = s.gist || s.firstUserPrompt || "(no prompt)";
   const last = s.lastUserPrompt && s.lastUserPrompt !== s.firstUserPrompt ? s.lastUserPrompt : null;
   const pct = s.contextPct;
@@ -73,7 +75,7 @@ export function SessionListRow({ session: s, active, focused }: Props) {
               </>
             )}
             <span className="ml-auto shrink-0 font-mono text-xs text-muted-foreground">
-              {relativeTime(s.lastTs)}
+              {relativeTime(s.lastTs, now)}
             </span>
           </div>
           <div className="truncate text-[15px] font-medium leading-snug text-foreground">

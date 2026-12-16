@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { cn, formatNumber } from "@/lib/utils";
 import { formatDate, formatDuration, relativeTime } from "@/lib/time";
+import { useNow } from "@/lib/use-now";
 import type { SessionRow } from "@/lib/types";
 import {
   Check,
@@ -49,6 +50,7 @@ function contextTone(pct: number | null) {
 }
 
 export function MetadataSidebar({ session: s }: Props) {
+  const now = useNow();
   const [copiedId, setCopiedId] = useState(false);
 
   const copyId = async () => {
@@ -177,13 +179,13 @@ export function MetadataSidebar({ session: s }: Props) {
           icon={Terminal}
           label="First seen"
           value={s.firstTs ? formatDate(s.firstTs) : "—"}
-          subtitle={s.firstTs ? relativeTime(s.firstTs) : undefined}
+          subtitle={s.firstTs ? relativeTime(s.firstTs, now) : undefined}
         />
         <MetaRow
           icon={Terminal}
           label="Last activity"
           value={s.lastTs ? formatDate(s.lastTs) : "—"}
-          subtitle={s.lastTs ? relativeTime(s.lastTs) : undefined}
+          subtitle={s.lastTs ? relativeTime(s.lastTs, now) : undefined}
         />
         <MetaRow
           icon={Terminal}
